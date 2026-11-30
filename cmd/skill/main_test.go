@@ -10,9 +10,9 @@ import (
 	"time"
 
 	"github.com/go-resty/resty/v2"
+	"github.com/golang/mock/gomock"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/golang/mock/gomock"
 
 	"github.com/yukkat/practicum-alice-skill/internal/store"
 	"github.com/yukkat/practicum-alice-skill/internal/store/mock"

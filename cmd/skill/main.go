@@ -6,7 +6,7 @@ import (
 
 	_ "github.com/jackc/pgx/v5/stdlib"
 	"go.uber.org/zap"
-	
+
 	"github.com/yukkat/practicum-alice-skill/internal/logger"
 	"github.com/yukkat/practicum-alice-skill/internal/store/pg"
 )

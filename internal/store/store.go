@@ -2,10 +2,13 @@ package store
 
 import (
     "context"
+    "errors"
     "time"
 )
 
-// MessageStore описывает абстрактное хранилище сообщений пользователей
+// ErrConflict указывает на конфликт данных в хранилище.
+var ErrConflict = errors.New("data conflict")
+
 type MessageStore interface {
     // FindRecipient возвращает внутренний идентификатор пользователя по человекопонятному имени
     FindRecipient(ctx context.Context, username string) (userID string, err error)
@@ -15,6 +18,8 @@ type MessageStore interface {
     GetMessage(ctx context.Context, id int64) (*Message, error)
     // SaveMessage сохраняет новое сообщение
     SaveMessage(ctx context.Context, userID string, msg Message) error
+    // RegisterUser регистрирует нового пользователя
+    RegisterUser(ctx context.Context, userID, username string) error
 }
 
 // Message описывает объект сообщения

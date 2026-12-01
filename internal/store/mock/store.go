@@ -18,6 +18,11 @@ type MockMessageStore struct {
 	recorder *MockMessageStoreMockRecorder
 }
 
+// RegisterUser implements [store.MessageStore].
+func (m *MockMessageStore) RegisterUser(ctx context.Context, userID string, username string) error {
+	panic("unimplemented")
+}
+
 // MockMessageStoreMockRecorder is the mock recorder for MockMessageStore.
 type MockMessageStoreMockRecorder struct {
 	mock *MockMessageStore
